@@ -1,0 +1,22 @@
+# Core Deep Learning & Computer Vision
+torch
+torchvision
+opencv-python
+numpy
+scipy
+pillow
+
+# UI, Tracking & System Utilities
+psutil
+matplotlib
+scikit-learn
+screeninfo
+tqdm
+pandas
+requests
+gdown
+pyserial
+fastapi
+uvicorn
+websockets
+python-multipart

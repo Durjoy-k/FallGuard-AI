@@ -1,0 +1,47 @@
+# Python virtual environments & cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Pre-trained model weights (download links in README.md)
+*.pth
+*.pt
+*.onnx
+*.engine
+*.weights
+
+# Runtime data, user snapshots & uploaded videos
+Human-Falling-Detect-Tracks-master/snapshots/*
+!Human-Falling-Detect-Tracks-master/snapshots/.gitkeep
+Human-Falling-Detect-Tracks-master/uploads/*
+!Human-Falling-Detect-Tracks-master/uploads/.gitkeep
+test_out.avi
+*.mp4
+*.avi
+*.mkv
+
+# Local runtime / device configuration
+esp32_config.json
+phone_config.json
+secrets.h
+.env
+.env.*
+
+# Editor & OS files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs & temporary files
+*.log
+*.tmp

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FallGuard AI — Monitoring System</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- A. Top Application Bar (60px) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5L4 6.5v5.5c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V6.5l-8-4z"/>
+              <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+            </svg>
+          </div>
+          <span class="brand-name">FallGuard AI</span>
+        </div>
+        <span class="v-divider" aria-hidden="true"></span>
+        <span class="workspace-name">Monitoring System</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn btn-status" id="btnToggleAI" title="Toggle AI fall detection pipeline">
+          <span class="status-dot" id="aiHeaderDot"></span>
+          <span id="btnToggleAIText">AI Detection: OFF</span>
+        </button>
+
+        <button class="btn btn-secondary" id="btnLinkPhone" title="Link a mobile phone for fall alerts">
+          <span class="status-dot" id="phoneHeaderDot"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          <span id="btnLinkPhoneText">Link Phone</span>
+        </button>
+
+        <button class="btn btn-secondary" id="btnHeaderSettings" title="Open Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+
+        <button class="btn btn-stop" id="btnStop" disabled title="Stop active monitoring feed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="6" y="6" width="12" height="12" rx="1.5"/>
+          </svg>
+          <span>Stop</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Middle Body: Compact Rail + Content Area -->
+    <div class="app-body">
+      <!-- B. Compact Navigation Rail (68px) -->
+      <nav class="nav-rail" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="live" title="Live Monitoring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 7l-7 5 7 5V7z"/>
+            <rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+          <span>Live</span>
+        </button>
+
+        <button class="nav-item" data-view="analytics" title="Activity Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Analytics</span>
+        </button>
+
+        <button class="nav-item" data-view="incidents" title="Incident History">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Incidents</span>
+        </button>
+
+        <button class="nav-item" data-view="settings" title="System Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Workspace Views -->
+      <main class="workspace">
+        <!-- VIEW 1: LIVE MONITORING -->
+        <div class="view-pane active" id="viewLive">
+          <div class="live-grid">
+            <!-- C. Main Live Monitoring Workspace (72%) -->
+            <section class="monitor-column">
+              <div class="monitor-header">
+                <div>
+                  <h1 class="page-title">Live Monitoring</h1>
+                  <p class="page-sub" id="modelStatusText">Real-time fall detection and activity recognition</p>
+                </div>
+
+                <div class="source-bar">
+                  <label class="source-label-text" for="sourceSelect">Source:</label>
+                  <select id="sourceSelect" class="select-control" title="Select input video source">
+                    <option value="">Select source...</option>
+                    <option value="webcam">Webcam 0</option>
+                    <option value="browse">Open Video File...</option>
+                    <option value="sample">Sample Demo (sample1.gif)</option>
+                    <option value="url">Stream URL / Camera Index...</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- ESP32 Unavailable Compact Warning -->
+              <div class="inline-notice warning hidden" id="espWarningBanner">
+                <div class="notice-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                  <span id="espWarningText">Hardware alarm disconnected. Fall detection is active, but the ESP32 siren is not available.</span>
+                </div>
+                <button class="btn-link" id="btnBannerReconnect">Reconnect</button>
+              </div>
+
+              <!-- Possible Fall / Fall Detected Emergency Banner -->
+              <div class="alert-strip hidden" id="alertStrip">
+                <div class="alert-strip-row">
+                  <div class="alert-strip-info">
+                    <strong id="alertStripTitle">Possible Fall</strong>
+                    <span id="alertStripSub">Verifying potential fall...</span>
+                  </div>
+                  <button class="btn btn-sm btn-surface" id="btnAckReset">Acknowledge &amp; Reset</button>
+                </div>
+                <div class="verify-bar-track">
+                  <div class="verify-bar-fill" id="verifyFill"></div>
+                </div>
+              </div>
+
+              <!-- Responsive Video Viewport -->
+              <div class="viewport-frame" id="viewportFrame">
+                <div class="video-stage" id="videoStage">
+                  <div class="live-badge hidden" id="liveBadge">
+                    <span class="status-dot" id="liveBadgeDot"></span>
+                    <span id="liveBadgeText">LIVE</span>
+                  </div>
+
+                  <img id="videoStream" class="video-stream hidden" alt="Live monitoring video stream" />
+
+                  <div class="standby-state" id="standbyOverlay">
+                    <div class="standby-mark">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M23 7l-7 5 7 5V7z"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2"/>
+                      </svg>
+                    </div>
+                    <h2>No Video Source Active</h2>
+                    <p id="standbySub">Select Webcam 0, open a local video file, run the sample demo, or drop a video file onto this viewport.</p>
+                    <div class="standby-actions">
+                      <button class="btn btn-primary" id="btnStandbyWebcam">Start Webcam 0</button>
+                      <button class="btn btn-secondary" id="btnStandbyBrowse">Open Video File</button>
+                      <button class="btn btn-secondary" id="btnStandbySample">Run Sample</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Compact Contextual Toolbar -->
+              <div class="viewport-toolbar">
+                <div class="toolbar-left">
+                  <button class="btn btn-secondary btn-sm" id="btnPausePlay" disabled title="Pause or resume monitoring feed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" id="pausePlayIcon">
+                      <rect x="6" y="4" width="4" height="16"/>
+                      <rect x="14" y="4" width="4" height="16"/>
+                    </svg>
+                    <span id="pausePlayLabel">Pause</span>
+                  </button>
+
+                  <span class="live-pause-note hidden" id="livePauseNote">Paused — live detection halted</span>
+
+                  <!-- Recorded video-only controls -->
+                  <div class="recorded-controls hidden" id="recordedControls">
+                    <div class="segmented" title="Playback speed">
+                      <button class="seg-btn" data-speed="0.5">0.5x</button>
+                      <button class="seg-btn active" data-speed="1">1x</button>
+                      <button class="seg-btn" data-speed="2">2x</button>
+                    </div>
+                    <button class="btn btn-toggle btn-sm active" id="btnLoopToggle" title="Loop recorded video">Loop: ON</button>
+                    <span class="progress-text mono" id="videoProgressText">-- / --</span>
+                  </div>
+                </div>
+
+                <div class="toolbar-center">
+                  <button class="btn btn-toggle btn-sm active" id="btnToggleBbox" title="Toggle person/activity bounding boxes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
+                    </svg>
+                    <span>Bounding Box</span>
+                  </button>
+                  <button class="btn btn-toggle btn-sm active" id="btnToggleSkeleton" title="Toggle pose skeleton overlay">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <circle cx="12" cy="5" r="2"/>
+                      <path d="M12 7v6m0 0l-4 6m4-6l4 6M8 10h8"/>
+                    </svg>
+                    <span>Skeleton</span>
+                  </button>
+                  <button class="btn btn-toggle btn-sm" id="btnToggleYolo" title="Toggle raw YOLO detector boxes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="4" y="4" width="16" height="16" rx="1"/>
+                    </svg>
+                    <span>YOLO Boxes</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="btnSnapshotNow" disabled title="Save current frame snapshot">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                    <span>Snapshot</span>
+                  </button>
+                </div>
+
+                <div class="toolbar-right">
+                  <button class="btn btn-icon" id="btnFullscreen" title="Toggle Fullscreen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- D. Right-Side Analysis Panel (28%, one structured white surface with thin dividers) -->
+            <aside class="analysis-panel">
+              <!-- Section 1: Current Detection Status -->
+              <section class="panel-section">
+                <div class="section-head">
+                  <h2>Current Detection</h2>
+                  <div class="track-tabs" id="trackTabs"></div>
+                </div>
+
+                <div class="status-box neutral" id="detectionStatusBox">
+                  <div class="status-box-left">
+                    <span class="status-indicator neutral" id="detectionDot"></span>
+                    <div>
+                      <div class="status-activity" id="detectionTitle">Monitoring Stopped</div>
+                      <div class="status-detail" id="detectionSub">Enable AI detection to classify activity</div>
+                    </div>
+                  </div>
+                  <div class="status-conf">
+                    <span class="conf-label">Confidence</span>
+                    <span class="conf-value mono" id="detectionConf">—</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Section 2: Activity Analytics -->
+              <section class="panel-section">
+                <div class="section-head">
+                  <h2>Activity Probabilities</h2>
+                  <span class="section-meta" id="trackCountLabel">—</span>
+                </div>
+
+                <div class="prob-list" id="actionBars"></div>
+
+                <div class="risk-block">
+                  <div class="risk-head">
+                    <span class="risk-title">
+                      30s Fall Risk Index
+                      <span class="info-tip" title="Heuristic index from model Fall Down and Lying Down probabilities; not a medically validated clinical prediction.">ⓘ</span>
+                    </span>
+                    <span class="risk-val mono" id="fallRiskValue">—</span>
+                  </div>
+                  <canvas id="riskSparkline" height="44"></canvas>
+                </div>
+              </section>
+
+              <!-- Section 3: ESP32 Hardware Alarm -->
+              <section class="panel-section">
+                <div class="section-head">
+                  <h2>ESP32 Hardware Alarm</h2>
+                  <span class="state-tag offline" id="espBadge">Offline</span>
+                </div>
+
+                <div class="esp-status-line" id="espStatusText">Hardware alarm unavailable</div>
+
+                <div class="esp-input-row">
+                  <input type="text" id="espIpInput" class="input-control mono" placeholder="192.168.x.x" aria-label="ESP32 IP Address" />
+                  <button class="btn btn-secondary btn-sm" id="btnEspConnect">Connect</button>
+                </div>
+
+                <div class="esp-btn-row">
+                  <button class="btn btn-primary btn-sm" id="btnEspTest" disabled title="Requires active ESP32 connection">Test Siren</button>
+                  <button class="btn btn-secondary btn-sm" id="btnEspScan">Auto Find</button>
+                  <button class="btn btn-secondary btn-sm" id="btnEspReset" disabled title="Requires active ESP32 connection">Silence / Reset</button>
+                </div>
+              </section>
+
+              <!-- Section 4: Recent Incidents -->
+              <section class="panel-section incidents-section">
+                <div class="section-head">
+                  <h2>Recent Incidents</h2>
+                  <button class="btn-link" id="btnViewAllIncidents">View All</button>
+                </div>
+                <div class="recent-incidents-list" id="recentIncidentsList">
+                  <div class="empty-state">No fall incidents recorded.</div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <!-- VIEW 2: ANALYTICS -->
+        <div class="view-pane" id="viewAnalytics">
+          <div class="subview-container">
+            <div class="subview-header">
+              <div>
+                <h1 class="page-title">Activity Analytics</h1>
+                <p class="page-sub">Live model probability distribution and session telemetry</p>
+              </div>
+            </div>
+
+            <div class="analytics-grid">
+              <div class="surface-box">
+                <div class="section-head">
+                  <h2>7-Class Activity Distribution</h2>
+                  <span class="section-meta" id="analyticsActiveActivity">No active track</span>
+                </div>
+                <div class="prob-list prob-list-lg" id="analyticsBars"></div>
+              </div>
+
+              <div class="surface-box">
+                <div class="section-head">
+                  <h2>30s Fall Risk Index</h2>
+                  <span class="section-meta mono" id="analyticsRiskVal">—</span>
+                </div>
+                <p class="page-sub">Weighted heuristic from Fall Down and Lying Down probabilities (non-clinical indicator).</p>
+                <canvas id="analyticsSparkline" height="160"></canvas>
+              </div>
+
+              <div class="surface-box span-2">
+                <div class="section-head">
+                  <h2>Session Metrics</h2>
+                  <span class="section-meta mono" id="sessionStartedAt">Started —</span>
+                </div>
+                <div class="kv-grid">
+                  <div class="kv-item">
+                    <span class="kv-label">Frames Processed</span>
+                    <span class="kv-val mono" id="statFrames">0</span>
+                  </div>
+                  <div class="kv-item">
+                    <span class="kv-label">Confirmed Falls (Session)</span>
+                    <span class="kv-val mono" id="statFalls">0</span>
+                  </div>
+                  <div class="kv-item">
+                    <span class="kv-label">Peak Concurrent Tracks</span>
+                    <span class="kv-val mono" id="statPeakTracks">0</span>
+                  </div>
+                  <div class="kv-item">
+                    <span class="kv-label">Native Frame Size</span>
+                    <span class="kv-val mono" id="statResolution">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: INCIDENT HISTORY -->
+        <div class="view-pane" id="viewIncidents">
+          <div class="subview-container">
+            <div class="subview-header">
+              <div>
+                <h1 class="page-title">Incident History</h1>
+                <p class="page-sub" id="incidentsSummary">No fall incidents recorded.</p>
+              </div>
+              <div class="subview-actions">
+                <div class="segmented" id="incidentFilters">
+                  <button class="seg-btn active" data-filter="all">All</button>
+                  <button class="seg-btn" data-filter="new">New</button>
+                  <button class="seg-btn" data-filter="acknowledged">Acknowledged</button>
+                  <button class="seg-btn" data-filter="false_alarm">False Alarm</button>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btnIncidentsSnapshot" disabled>Capture Snapshot</button>
+                <button class="btn btn-secondary btn-sm" id="btnClearIncidents">Clear History</button>
+              </div>
+            </div>
+
+            <div class="surface-box table-surface">
+              <div class="incident-table" id="fullIncidentsList">
+                <div class="empty-state">No fall incidents recorded.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: SETTINGS -->
+        <div class="view-pane" id="viewSettings">
+          <div class="subview-container settings-container">
+            <div class="subview-header">
+              <div>
+                <h1 class="page-title">Settings</h1>
+                <p class="page-sub">Detection thresholds, overlay defaults, and ESP32 alarm configuration</p>
+              </div>
+            </div>
+
+            <div class="surface-box settings-surface">
+              <div class="settings-section">
+                <h2>Fall Detection &amp; Thresholds</h2>
+                <div class="settings-rows">
+                  <div class="setting-row">
+                    <div>
+                      <label for="rngConfirmSec">Fall Confirmation Delay</label>
+                      <p>Duration Fall Down or Lying Down must persist before triggering emergency state.</p>
+                    </div>
+                    <div class="setting-control">
+                      <input type="range" id="rngConfirmSec" min="0.5" max="6.0" step="0.5" value="2.5" />
+                      <span class="mono" id="valConfirmSec">2.5s</span>
+                    </div>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <label for="rngFallConf">Fall Confidence Threshold</label>
+                      <p>Minimum action confidence required to start fall verification timer.</p>
+                    </div>
+                    <div class="setting-control">
+                      <input type="range" id="rngFallConf" min="25" max="90" step="5" value="50" />
+                      <span class="mono" id="valFallConf">50%</span>
+                    </div>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <label for="rngDetConf">Person Detection Threshold</label>
+                      <p>Minimum Tiny-YOLOv3 person detection confidence.</p>
+                    </div>
+                    <div class="setting-control">
+                      <input type="range" id="rngDetConf" min="25" max="90" step="5" value="55" />
+                      <span class="mono" id="valDetConf">55%</span>
+                    </div>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <label for="rngCooldown">Alarm Cooldown</label>
+                      <p>Minimum interval between consecutive hardware alarm triggers.</p>
+                    </div>
+                    <div class="setting-control">
+                      <input type="range" id="rngCooldown" min="2" max="20" step="1" value="6" />
+                      <span class="mono" id="valCooldown">6s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h2>Overlays &amp; Alerts</h2>
+                <div class="settings-rows">
+                  <label class="toggle-row">
+                    <span>Show Bounding Boxes</span>
+                    <input type="checkbox" id="chkBbox" checked />
+                  </label>
+                  <label class="toggle-row">
+                    <span>Show Pose Skeleton Overlay</span>
+                    <input type="checkbox" id="chkSkeleton" checked />
+                  </label>
+                  <label class="toggle-row">
+                    <span>Show Raw YOLO Detection Boxes</span>
+                    <input type="checkbox" id="chkBoxes" />
+                  </label>
+                  <label class="toggle-row">
+                    <span>PC Audio Beep Fallback (when ESP32 is offline)</span>
+                    <input type="checkbox" id="chkPcBeep" checked />
+                  </label>
+                  <label class="toggle-row">
+                    <span>Automatically Save Snapshot on Confirmed Fall</span>
+                    <input type="checkbox" id="chkAutoSnap" checked />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- E. Bottom System Status Bar (34px) -->
+    <footer class="statusbar">
+      <div class="status-item">
+        <span class="status-dot" id="footerCamDot"></span>
+        <span id="footerCamStatus">Camera disconnected</span>
+      </div>
+      <span class="v-divider-sm"></span>
+      <div class="status-item mono" id="footerGpu">--</div>
+      <span class="v-divider-sm"></span>
+      <div class="status-item mono" id="footerFps">FPS: —</div>
+      <span class="v-divider-sm"></span>
+      <div class="status-item mono" id="footerLatency">Latency: —</div>
+      <span class="v-divider-sm"></span>
+      <div class="status-item mono" id="footerVram">VRAM: —</div>
+      <span class="v-divider-sm"></span>
+      <div class="status-item mono" id="footerCpu">CPU: —</div>
+      <span class="v-divider-sm"></span>
+      <div class="status-item mono" id="footerRam">RAM: —</div>
+    </footer>
+  </div>
+
+  <!-- Link Phone Modal -->
+  <div class="modal-backdrop hidden" id="phoneModal">
+    <div class="modal-dialog modal-phone">
+      <div class="modal-head">
+        <div>
+          <h3>Link Phone for Fall Alerts</h3>
+          <span class="page-sub">Scan with your phone camera or open the link on the same Wi-Fi</span>
+        </div>
+        <button class="btn btn-icon" id="btnClosePhoneModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="phone-link-status-row">
+        <span class="state-tag offline" id="phoneModalBadge">No phone linked</span>
+        <button class="btn btn-primary btn-sm" id="btnTestPhoneAlert">Send Test Phone Alert</button>
+      </div>
+
+      <div class="qr-card" id="phoneQrCard">
+        <div id="phoneQrBox" class="qr-box">Loading QR code...</div>
+      </div>
+
+      <div class="phone-url-block">
+        <label class="source-label-text" for="phoneUrlSelect">Phone Companion URL</label>
+        <div class="esp-input-row">
+          <select id="phoneUrlSelect" class="select-control mono phone-url-select"></select>
+          <button class="btn btn-secondary btn-sm" id="btnCopyPhoneUrl">Copy</button>
+        </div>
+        <div class="phone-url-preview mono" id="phoneUrlPreview"></div>
+      </div>
+
+      <div class="phone-ntfy-block">
+        <div class="section-head">
+          <label class="source-label-text" for="ntfyTopicInput">Optional Lock-Screen Push (ntfy.sh topic)</label>
+        </div>
+        <div class="esp-input-row">
+          <input type="text" id="ntfyTopicInput" class="input-control mono" placeholder="e.g. fallguard-home-9281 (optional)" />
+          <button class="btn btn-secondary btn-sm" id="btnSaveNtfy">Save</button>
+        </div>
+        <p class="page-sub">Keep the phone link open for instant in-app alerts, sound &amp; vibration. For locked-screen push notifications, subscribe to your topic in the free ntfy app.</p>
+      </div>
+
+      <div class="phone-tip-box">
+        Make sure your phone is on the same Wi-Fi or hotspot as this PC. If the link does not load on the phone, allow Python / port 8000 in Windows Firewall.
+      </div>
+    </div>
+  </div>
+
+  <!-- Stream URL / Camera Index Modal -->
+  <div class="modal-backdrop hidden" id="urlModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>Connect Stream or Camera</h3>
+        <button class="btn btn-icon" id="btnCancelUrl" aria-label="Close">&times;</button>
+      </div>
+      <p class="page-sub">Enter a camera index (e.g. <code>0</code>, <code>1</code>), RTSP URL, or local video path.</p>
+      <input type="text" id="streamUrlInput" class="input-control mono" placeholder="0 or rtsp://... or C:\videos\sample.mp4" />
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btnCloseUrl">Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmUrl">Connect Source</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incident Snapshot Modal -->
+  <div class="modal-backdrop hidden" id="snapshotModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalSnapTitle">Incident Snapshot</h3>
+          <span class="page-sub mono" id="modalSnapSub">--</span>
+        </div>
+        <button class="btn btn-icon" id="btnCloseSnapModal" aria-label="Close">&times;</button>
+      </div>
+      <img id="modalSnapImg" class="modal-img" alt="Incident snapshot" />
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btnMarkFalse">Mark False Alarm</button>
+        <button class="btn btn-primary" id="btnMarkAck">Acknowledge</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastContainer"></div>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

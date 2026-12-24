@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#243D53" />
+  <title>FallGuard AI — Phone Alerts</title>
+  <link rel="stylesheet" href="/static/phone.css?v=3" />
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="phone-header">
+      <div class="phone-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5L4 6.5v5.5c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V6.5l-8-4z"/>
+            <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">FallGuard AI</div>
+          <div class="brand-sub">Mobile Alert Companion</div>
+        </div>
+      </div>
+      <span class="conn-pill offline" id="connPill">Connecting...</span>
+    </header>
+
+    <!-- Prominent Mobile Fall Notification Card -->
+    <section class="fall-notify-card hidden" id="fallNotifyCard" role="alert" aria-live="assertive">
+      <div class="notify-badge-row">
+        <span class="notify-pulse-dot"></span>
+        <span class="notify-tag" id="notifyTag">EMERGENCY ALERT</span>
+        <span class="notify-time mono" id="notifyTime">--:--:--</span>
+      </div>
+      <h1 class="notify-headline" id="notifyHeadline">Someone has fallen!</h1>
+      <p class="notify-detail" id="notifyDetail">Immediate attention required.</p>
+      <img id="notifySnapshot" class="notify-snapshot hidden" alt="Fall snapshot" />
+      <div class="notify-actions">
+        <button class="btn-ack" id="btnPhoneAck">Acknowledge &amp; Silence Alarm</button>
+      </div>
+    </section>
+
+    <!-- Sound / Vibration Activation -->
+    <section class="card sound-card" id="soundCard">
+      <div class="sound-info">
+        <strong id="soundTitle">Enable Phone Sound &amp; Vibration</strong>
+        <span id="soundSub">Tap once so your phone rings and vibrates immediately when someone falls.</span>
+      </div>
+      <button class="btn-primary-sm" id="btnEnableAlerts">Enable</button>
+    </section>
+
+    <!-- Live Monitoring Status -->
+    <section class="card status-card neutral" id="phoneStatusCard">
+      <div class="status-top">
+        <span class="status-label">Current Monitoring Status</span>
+        <span class="status-conf mono" id="phoneConf">—</span>
+      </div>
+      <div class="status-main" id="phoneStatusTitle">Connecting to PC...</div>
+      <div class="status-sub" id="phoneStatusSub">Waiting for live telemetry</div>
+      <div class="verify-track hidden" id="phoneVerifyTrack">
+        <div class="verify-fill" id="phoneVerifyFill"></div>
+      </div>
+    </section>
+
+    <!-- Optional Live Camera Preview -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Live Camera Feed</h2>
+        <button class="btn-outline-sm" id="btnToggleFeed">Show Feed</button>
+      </div>
+      <div class="feed-wrap hidden" id="phoneFeedWrap">
+        <img id="phoneVideoFeed" class="phone-video" alt="Live camera feed" />
+        <div class="feed-empty hidden" id="phoneFeedEmpty">No camera active on PC</div>
+      </div>
+    </section>
+
+    <!-- Recent Alert History -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Recent Notifications</h2>
+        <span class="meta-text" id="phoneAlertCount">0 alerts</span>
+      </div>
+      <div class="alert-list" id="phoneAlertList">
+        <div class="empty-note">No fall notifications yet. Keep this page open to receive instant alerts.</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/phone.js?v=3"></script>
+</body>
+</html>
